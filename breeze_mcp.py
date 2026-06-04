@@ -27,6 +27,10 @@ from dotenv import load_dotenv
 from mcp.server.fastmcp import FastMCP
 from breeze_connect import BreezeConnect
 
+# Change to the script's own directory so that:
+#   1. load_dotenv() finds .env next to this file regardless of launch cwd
+#   2. breeze_connect's internal log writer can create its logs/ folder here
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 load_dotenv()
 
 # Log to stderr — MCP needs stdout clean for protocol traffic.
